@@ -1,0 +1,13 @@
+{
+    "grid": """
+XXPXX
+T 2 T
+X1  X
+XDXSX
+""",
+    "start_bonus_orders": [],
+    "start_all_orders": [
+        {"ingredients": ["tomato", "tomato", "tomato"]}
+    ],
+    "rew_shaping_params": None
+}

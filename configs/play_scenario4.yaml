@@ -1,0 +1,46 @@
+# VER al agente jugar el escenario 4 en una ventana (no mide score).
+#   python -m src.run_game --config configs/play_scenario4.yaml
+#
+# Igual que play.yaml pero con agent_0 = NUESTRO agente en vez del baseline.
+seed: 67
+mode: debug
+environment:
+  layout_name: null
+  layout_file: configs/layouts/scenario_4.layout
+  horizon: 400
+  old_dynamics: true
+policies:
+  agent_0:
+    type: python_class
+    path: policies/template.py
+    class_name: StudentAgent
+    name: student_template
+    config: {}
+    random_action_prob: 0.0
+    max_action_time_ms: 100
+    invalid_action: stay
+    timeout_action: stay
+  agent_1:
+    type: builtin
+    name: random_motion
+    random_action_prob: 0.0
+    max_action_time_ms: 100
+    invalid_action: stay
+    timeout_action: stay
+execution:
+  num_episodes: 1
+  episode_seeds: [67]
+  swap_agent_positions: false
+observation:
+  type: featurized
+  include_agent_index: true
+rendering:
+  mode: window
+  fps: 8
+  window_caption: Escenario 4 - StudentAgent vs random_motion
+  save_gif: false
+logging:
+  output_dir: outputs/play_scenario4
+  save_step_log: true
+  save_episode_summary: true
+  save_trajectory_pickle: true

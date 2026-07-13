@@ -1,0 +1,30 @@
+# Entorno virtual (439 MB, no se sube)
+env/
+venv/
+.venv/
+
+# Herramientas de IA
+.claude/
+CLAUDE.md
+.cursor/
+.aider*
+.github/copilot*
+
+# Resultados de ejecucion (se regeneran corriendo el proyecto)
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Archivos temporales
+scratch_*.py
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

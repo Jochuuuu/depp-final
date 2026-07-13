@@ -1,0 +1,49 @@
+# Escenario 4: layout revelado por el profesor, companero = random_motion.
+#
+# El profesor indico: environment.layout_file = configs/layouts/scenario_4.layout
+# y horizon = 400 (no 250). Coloca ese archivo .layout en configs/layouts/ antes
+# de correr esto.
+#
+# Diferencia con play.yaml: alli agent_0 es el baseline greedy; aqui agent_0 es
+# NUESTRO agente, que es lo que hay que evaluar.
+seed: 67
+mode: evaluation
+environment:
+  layout_name: null
+  layout_file: configs/layouts/scenario_4.layout
+  horizon: 400
+  old_dynamics: true
+policies:
+  agent_0:
+    type: python_class
+    path: policies/template.py
+    class_name: StudentAgent
+    name: student_template
+    config: {}
+    random_action_prob: 0.0
+    max_action_time_ms: 100
+    invalid_action: stay
+    timeout_action: stay
+  agent_1:
+    type: builtin
+    name: random_motion
+    random_action_prob: 0.0
+    max_action_time_ms: 100
+    invalid_action: stay
+    timeout_action: stay
+execution:
+  num_episodes: 5
+  episode_seeds: [67, 68, 69, 70, 71]
+  swap_agent_positions: true
+observation:
+  type: featurized
+  include_agent_index: true
+rendering:
+  mode: none
+  fps: 0
+  save_gif: false
+logging:
+  output_dir: outputs/test_scenario4_solo
+  save_step_log: true
+  save_episode_summary: true
+  save_trajectory_pickle: true

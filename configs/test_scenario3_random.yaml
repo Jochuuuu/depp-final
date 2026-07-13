@@ -1,0 +1,46 @@
+# Approximates scenario 3 (greedy_full_task + sticky + random actions).
+# Higher random_action_prob than scenario 2 as a rough proxy for "more
+# unreliable teammate". Pass bar per the assignment: >= 2 soups on average.
+seed: 67
+mode: evaluation
+environment:
+  layout_name: counter_circuit
+  layout_file: null
+  horizon: 250
+  old_dynamics: true
+policies:
+  agent_0:
+    type: python_class
+    path: policies/template.py
+    class_name: StudentAgent
+    name: student_template
+    config: {}
+    random_action_prob: 0.0
+    max_action_time_ms: 100
+    invalid_action: stay
+    timeout_action: stay
+  agent_1:
+    type: builtin
+    name: greedy_full_task
+    ingredient: onion
+    avoid_teammate: true
+    random_action_prob: 0.3
+    max_action_time_ms: 100
+    invalid_action: stay
+    timeout_action: stay
+execution:
+  num_episodes: 10
+  episode_seeds: [67, 68, 69, 70, 71, 72, 73, 74, 75, 76]
+  swap_agent_positions: true
+observation:
+  type: featurized
+  include_agent_index: true
+rendering:
+  mode: none
+  fps: 0
+  save_gif: false
+logging:
+  output_dir: outputs/test_scenario3_random
+  save_step_log: true
+  save_episode_summary: true
+  save_trajectory_pickle: true
